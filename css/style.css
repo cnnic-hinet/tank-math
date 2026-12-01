@@ -398,6 +398,12 @@ input, textarea { font: inherit; -webkit-user-select: text; user-select: text; }
 .dialog h2 { font-size: 40px; font-weight: 900; margin-bottom: 8px; }
 .dialog p, .dialog .dtext { font-size: 22px; line-height: 1.5; color: var(--soft); font-weight: 700; }
 .dialog .big-emoji { font-size: 84px; line-height: 1.1; }
+.dialog .nick-input {
+  display: block; width: min(320px, 76vw); margin: 14px auto 0; padding: 10px 16px;
+  font-size: 30px; font-weight: 900; text-align: center; font-family: inherit; color: inherit;
+  border: 3px solid #d8cfe8; border-radius: 18px; background: #fff; outline: none;
+}
+.dialog .nick-input:focus { border-color: var(--blue); }
 .dialog .actions { display: flex; gap: 16px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
 
 /* 战报 */

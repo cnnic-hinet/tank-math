@@ -129,7 +129,30 @@
     else TM.Tasks.celebrate();
   };
 
+  // 第一次进游戏：问一下叫什么名字。题目、战报、基地都叫这个名字，以后能在家长页改
+  App.askName = () => new Promise(resolve => {
+    const inp = h('input', { class: 'nick-input', maxlength: 6, placeholder: '小坦克手', autocomplete: 'off' });
+    const done = () => {
+      App.closeOverlay();
+      const n = (inp.value || '').trim() || '小坦克手';
+      Store.data.nick = n;
+      Store.data.nickSet = true;
+      Store.save();
+      resolve(n);
+    };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { Audio.sfx.tap(); done(); } });
+    App._ov = h('div', { class: 'overlay' }, h('div', { class: 'dialog nickname' },
+      h('div', { class: 'big-emoji' }, '🪖'),
+      h('h2', null, '你叫什么名字？'),
+      h('div', { class: 'dtext' }, '写小名就行。题目和战报里会这么叫你，以后也能在家长页改。'),
+      inp,
+      h('div', { class: 'actions' }, h('button', { class: 'btn green', onclick: () => { Audio.sfx.tap(); done(); } }, '就叫这个！'))));
+    root().append(App._ov);
+    setTimeout(() => inp.focus(), 120);
+  });
+
   App.welcome = async () => {
+    if (!Store.data.nickSet) await App.askName();
     const nick = Store.data.nick;
     TM.Lines.say('welcome');
     const v = await App.ask({

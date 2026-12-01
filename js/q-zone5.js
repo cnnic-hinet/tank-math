@@ -2,6 +2,7 @@
 (function (TM) {
   const { Q, U } = TM;
   const { rand, pick } = U;
+  const nick = () => TM.Store?.data?.nick || '小坦克手';   // 题目里的孩子名字用昵称
 
   // 十几减几（要退位）：a 是 11~18，b 比 a 的个位大；挑战题减 5~8，个位至少是 2
   const pair = d => {
@@ -111,14 +112,14 @@
     }
     if (d === 1) {
       return Q.num({
-        prompt: `可可有 ${a} ${unit}${name}，送给小明 ${b} ${unit}，可可还有几${unit}？`,
+        prompt: `${nick()}有 ${a} ${unit}${name}，送给小明 ${b} ${unit}，${nick()}还有几${unit}？`,
         answer: a - b, max: 10, near: [flip(a, b), a - b + 1, a - b - 1],
         hint: bHint(a, b),
         explain: [`送出去了要用减法`, `${a} − ${b} = ${a - b}`],
       });
     }
     // 挑战：比多少
-    const people = pick([['可可', '弟弟'], ['可可', '小明'], ['小红', '可可']]);
+    const people = pick([[nick(), '弟弟'], [nick(), '小明'], ['小红', '小明']]);
     return Q.num({
       prompt: `${people[0]}有 ${a} ${unit}${name}，${people[1]}有 ${b} ${unit}，${people[0]}比${people[1]}多几${unit}？`,
       answer: a - b, max: 10, near: [a + b <= 20 ? a + b : flip(a, b), flip(a, b), a - b + 1],

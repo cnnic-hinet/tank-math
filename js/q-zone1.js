@@ -8,7 +8,7 @@
     ['🐶', '小狗'], ['🐱', '小猫'], ['🐰', '小兔'], ['🐼', '熊猫'], ['🐵', '小猴'],
     ['🦊', '狐狸'], ['🐸', '青蛙'], ['🐯', '老虎'], ['🐷', '小猪'], ['🐨', '考拉'],
   ];
-  const nick = () => TM.Store?.data?.nick || '可可';
+  const nick = () => TM.Store?.data?.nick || '小坦克手';
   const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
   const by5 = n => {
     const fives = range(1, Math.floor(n / 5)).map(k => k * 5), rest = range((fives[fives.length - 1] || 0) + 1, n);

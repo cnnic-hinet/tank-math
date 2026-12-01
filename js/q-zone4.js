@@ -117,7 +117,7 @@
   // ---------- 认识钟表 ----------
   const wrap12 = x => ((x - 1 + 120) % 12) + 1;
   const tname = (hh, half) => `${hh}时${half ? '半' : ''}`;
-  const nick = () => TM.Store?.data?.nick || '可可';
+  const nick = () => TM.Store?.data?.nick || '小坦克手';
   const clockHint = (text, hh, m) => ({ text, visual: { kind: 'clock', h: hh, m, labels: true } });
   const read = (hh, half) => {
     const ans = tname(hh, half);

@@ -65,7 +65,7 @@
   const setCard = () => {
     const S = Store.data;
     const nick = h('input', { value: S.nick, maxlength: 6, style: { width: '140px', padding: '6px 10px', borderRadius: '10px', border: '2px solid #ddd8e8', fontSize: '18px' } });
-    nick.addEventListener('change', () => { S.nick = nick.value.trim() || '可可'; Store.save(); });
+    nick.addEventListener('change', () => { S.nick = nick.value.trim() || '小坦克手'; S.nickSet = true; Store.save(); });
     return h('div', { class: 'p-card' },
       h('h3', null, '⚙️ 设置'),
       h('div', { class: 'set-row' }, '每天最多玩',
@@ -165,7 +165,7 @@
       });
     };
     R.SLOTS.forEach(sl => { rows[sl.id] = h('div', { class: 'set-row rec-row' }); card.append(rows[sl.id]); });
-    card.append(h('div', { class: 'note' }, '比如：“可可真棒，妈妈为你骄傲！” 录了的场景就播放你的声音，没录的还是老师说。录音只存在这台 iPad 上，不在备份文件里。'));
+    card.append(h('div', { class: 'note' }, '比如：“宝贝真棒，妈妈为你骄傲！” 录了的场景就播放你的声音，没录的还是老师说。录音只存在这台 iPad 上，不在备份文件里。'));
     draw();
     return card;
   };

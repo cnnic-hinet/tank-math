@@ -3,7 +3,7 @@
 (function (TM) {
   const { Q, U } = TM;
   const { rand, pick, shuffle } = U;
-  const nick = () => TM.Store?.data?.nick || '可可';
+  const nick = () => TM.Store?.data?.nick || '小坦克手';
   const reg = (type, name, tiers, praise) => Q.register(type, name, d => pick(tiers[d])(), praise);
   const sign = (l, r) => (l > r ? '>' : l < r ? '<' : '=');
   // 不重复的选项，答案一定在里面

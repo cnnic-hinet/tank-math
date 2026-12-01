@@ -2,6 +2,7 @@
 (function (TM) {
   const { Q, U } = TM;
   const { rand, pick } = U;
+  const nick = () => TM.Store?.data?.nick || '小坦克手';   // 题目里的孩子名字用昵称
 
   // 进位加法：基础题有 9 或 8，提高题大数 6~8，挑战题两个数都在 5~8（离 10 都远，最难凑）
   const carryPair = d => {
@@ -134,7 +135,7 @@
     }
     // 挑战：多几、少几
     const a = rand(5, 9), k = rand(3, 8), b = a + k;
-    const people = pick([['可可', '弟弟'], ['可可', '小明'], ['小红', '可可']]);
+    const people = pick([[nick(), '弟弟'], [nick(), '小明'], ['小红', '小明']]);
     return Q.num({
       prompt: `${people[0]}有 ${a} ${unit}${name}，${people[1]}比${people[0]}多 ${k} ${unit}，${people[1]}有几${unit}？`,
       answer: b, near: [a + k - 1, k, Math.abs(a - k)],

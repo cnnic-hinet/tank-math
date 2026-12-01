@@ -2,14 +2,15 @@
 (function (TM) {
   const U = TM.U;
   const KEY = 'tankmath.v1';
-  const SCHEMA = 9;               // 存档结构版本，改结构时 +1 并在 migrate 里补
+  const SCHEMA = 10;               // 存档结构版本，改结构时 +1 并在 migrate 里补
   const SNAP = 'tankmath.snap.';  // 自动快照：tankmath.snap.2026-11-03 / pre-migrate / pre-restore / pre-import
   const SNAP_DAYS = 7;            // 每天的快照留几天
 
   const defaults = () => ({
     version: 1,         // 备份文件格式，保持不变
     schema: SCHEMA,     // 存档结构版本
-    nick: '可可',
+    nick: '小坦克手',  // 默认昵称，第一次进游戏时问一次
+    nickSet: false,   // 是否问过昵称（老存档算问过，不再打扰）
     placed: false,      // 是否做过入营测试
     open: {},           // 整个战区直接开放（入营测试跳过的战区）{z1: true}
     levels: {},         // 'z1-0': {stars, best}
@@ -123,6 +124,8 @@
       if (!data.build || typeof data.build !== 'object') data.build = {};
       if (data.gems === undefined) data.gems = null;
     }
+    // v9 → v10：昵称可以自己起。老存档已经叫惯了，不再弹窗问
+    if (from < 10 && data.nickSet === undefined) data.nickSet = true;
     data.schema = SCHEMA;
     return data;
   };
